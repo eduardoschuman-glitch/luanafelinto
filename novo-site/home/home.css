@@ -330,18 +330,50 @@
 .clubes{padding:clamp(110px,12vw,180px) 0 clamp(80px,9vw,130px)}
 .clubes-cab{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:clamp(40px,5vw,70px)}
 .clubes-cab .apoio{text-align:center}
-.clubes-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.clube{display:flex;flex-direction:column;background:var(--creme);border-radius:var(--raio);padding:12px;color:var(--cafe);transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
-.clube:hover{transform:translateY(-6px);box-shadow:0 40px 60px -40px rgba(59,42,34,.45)}
-.clube-img{border-radius:9px;overflow:hidden;aspect-ratio:4/4.2}
-.clube-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.clube:hover .clube-img img{transform:scale(1.05)}
-.clube-txt{padding:22px 10px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
-.clube-txt h3{font-family:var(--f-titulo);font-weight:400;font-size:22px}
-.clube-txt p{font-size:14.5px;color:rgba(59,42,34,.7);flex:1}
-.clube-lk{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--vinho);font-weight:400}
-.clube-lk svg{width:14px;height:14px;transition:transform .4s var(--ease)}
-.clube:hover .clube-lk svg{transform:translateX(4px)}
+.clubes-grade{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* cada assinatura com a cara da própria página */
+@font-face{font-family:'Jost';src:url('../assets/fonts/jost-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Jost';src:url('../assets/fonts/jost-500.woff2') format('woff2');font-weight:500;font-display:swap}
+.sx{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:16px;min-height:520px;padding:16px;border-radius:var(--raio);overflow:hidden;transition:transform .7s var(--ease)}
+.sx:hover{transform:translateY(-4px)}
+.sx-txt{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:22px 18px 18px}
+.sx-rot{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase}
+.sx h3{margin-top:auto}
+.sx-txt p{margin-top:14px;font-size:15.5px;line-height:1.6;max-width:34ch}
+.sx-btn{display:inline-flex;align-items:center;gap:12px;margin-top:28px;height:50px;padding:0 26px;white-space:nowrap;transition:background-color .35s,color .35s}
+.sx-seta{display:inline-block;font-family:Arial,sans-serif;transition:transform .45s var(--ease)}
+.sx:hover .sx-seta{transform:translateX(4px)}
+.sx-foto{width:100%;height:0;min-height:100%;object-fit:cover;border-radius:10px}
+
+/* Clube do Botox: o café escuro da página, Cinzel e botão em pílula */
+.sx-botox{grid-column:1 / -1;min-height:480px;grid-template-columns:1.25fr .75fr;background:#241812;color:var(--areia)}
+.sx-botox .sx-txt{padding:clamp(26px,3vw,48px)}
+.sx-botox .sx-rot{color:var(--taupe)}
+.sx-botox h3{font-family:var(--f-titulo);font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1.05;letter-spacing:.02em}
+.sx-botox p{color:rgba(250,247,242,.72)}
+.sx-botox .sx-btn{border-radius:999px;background:var(--areia);color:var(--cafe);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase}
+.sx-botox:hover .sx-btn{background:#fff}
+
+/* Lisa o Ano Todo: a abertura da página, foto inteira e título claro no centro */
+.sx-lisa{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--cafe);color:#fff}
+.sx-fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.sx-lisa:hover .sx-fundo{transform:scale(1.04)}
+.sx-lisa::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(36,24,18,.35),rgba(36,24,18,.62))}
+.sx-lisa .sx-txt{z-index:2;align-items:center;padding:40px 28px}
+.sx-lisa .sx-rot{color:rgba(255,255,255,.78)}
+.sx-lisa h3{margin-top:18px;font-family:var(--f-titulo);font-weight:400;font-size:clamp(30px,2.8vw,44px);letter-spacing:.08em;line-height:1.1}
+.sx-traco{display:block;width:70px;height:1px;background:rgba(255,255,255,.55);margin-top:22px}
+.sx-lisa p{color:rgba(255,255,255,.88)}
+.sx-lisa .sx-btn{background:var(--areia);color:var(--cafe);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;border-radius:2px}
+.sx-lisa:hover .sx-btn{background:#fff}
+
+/* Beauty Club: o verde e a fonte Jost da VaptVupt */
+.sx-vapt{background:#16331F;color:#F7F2EC;font-family:'Jost','Helvetica Neue',Arial,sans-serif}
+.sx-vapt .sx-rot{color:#CEA76F;font-size:12.5px;font-weight:500;letter-spacing:.16em}
+.sx-vapt h3{font-size:clamp(30px,2.6vw,42px);font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.sx-vapt p{font-size:16px;color:rgba(247,242,236,.76)}
+.sx-vapt .sx-btn{background:#F7F2EC;color:#16331F;border-radius:2px;font-size:15px;font-weight:500}
+.sx-vapt:hover .sx-btn{background:#fff}
 
 /* =====================================================================
    PRODUTOS: o EXOGROW num cartão próprio
@@ -445,6 +477,12 @@
   .passo p{max-height:none!important;opacity:1!important;margin:2px 0 14px 0!important}
 
   .clubes-grade{grid-template-columns:1fr;gap:16px}
+  .sx,.sx-botox{grid-template-columns:1fr;min-height:0}
+  .sx-foto{order:-1;height:300px;min-height:0}
+  .sx-txt,.sx-botox .sx-txt{padding:18px 10px 12px}
+  .sx h3{margin-top:12px}
+  .sx-lisa{min-height:440px}
+  .sx-lisa .sx-txt{padding:36px 18px}
   .produto{grid-template-columns:1fr;gap:6px}
   .produto-txt{padding:18px 10px 14px}
   .contato-cartao{grid-template-columns:1fr}
