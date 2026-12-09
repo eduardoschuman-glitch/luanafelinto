@@ -13,7 +13,7 @@
 <link rel="preload" as="image" href="../assets/img/hero-luana-larga-2000.webp" imagesrcset="../assets/img/hero-luana-larga-1400.webp 1400w, ../assets/img/hero-luana-larga-2000.webp 2000w, ../assets/img/hero-luana-larga-2800.webp 2800w" imagesizes="100vw" media="(min-width:801px)">
 <link rel="preload" as="image" href="../assets/img/hero-luana-quad-1100.webp" imagesrcset="../assets/img/hero-luana-quad-700.webp 700w, ../assets/img/hero-luana-quad-1100.webp 1100w, ../assets/img/hero-luana-quad-1360.webp 1360w" imagesizes="100vw" media="(max-width:800px)">
 <link rel="stylesheet" href="../assets/css/base.css?v=9">
-<link rel="stylesheet" href="home.css?v=19">
+<link rel="stylesheet" href="home.css?v=20">
 </head>
 <body data-tema="escuro">
 <script>document.documentElement.classList.add('js');</script>
@@ -176,9 +176,38 @@
           <span class="assina-script"><span>Luana Felinto</span></span>
           <span class="assina-cargo">Fundadora, especialista em micropigmentação e remoção a laser</span>
         </div>
-        <a class="btn btn-linha" href="#contato" data-rv>Visitar a clínica</a>
+        <div class="depo-acoes" data-rv>
+          <button class="btn btn-linha hist-abre" type="button" aria-expanded="false" aria-controls="historia"><span>Conhecer a história da Luana</span><i class="hist-mais" aria-hidden="true"></i></button>
+          <a class="lk-sub" href="#contato">Visitar a clínica</a>
+        </div>
       </div>
       <figure class="depo-foto"><img src="../assets/img/luana-laser-1100.webp" srcset="../assets/img/luana-laser-700.webp 700w, ../assets/img/luana-laser-1100.webp 1100w, ../assets/img/luana-laser-1500.webp 1500w" sizes="(max-width:900px) 92vw, 44vw" alt="Luana Felinto fazendo uma sessão de remoção a laser" loading="lazy" width="1500" height="1725"></figure>
+    </div>
+
+    <!-- a história fica fechada; abre pelo botão acima -->
+    <div class="historia" id="historia" inert>
+      <div class="historia-dentro">
+        <div class="wrap">
+          <header class="hist-cab">
+            <span class="rotulo">A mulher por trás da marca</span>
+            <h3 class="titulo-m">Antes de virar nome na fachada, foi uma escolha.</h3>
+          </header>
+          <ol class="hist-linha">
+            <li><span class="hist-ano">2015</span><div><h4>Muito prazer, Luana</h4><p>Nasci em Pelotas, estudei Administração e abri meu próprio salão de beleza. Demorei um pouco até me encontrar na vida. Tomei alguns tombos, mas nunca desisti de mim.</p></div></li>
+            <li><span class="hist-ano">2019</span><div><h4>A micropigmentação</h4><p>Eu tinha acabado de descobrir o que ia mudar minha vida profissional e pessoal. E fui aprender com quem era referência no mundo: Espanha, Polônia, Sérvia, Estônia e Portugal.</p></div></li>
+            <li><span class="hist-ano">Sempre</span><div><h4>Naturalidade, a minha assinatura</h4><p>Se você percebe a melhora, mas não sabe identificar onde estão os fios, atingi meu objetivo.</p></div></li>
+            <li><span class="hist-ano">2020</span><div><h4>Um ano que eu não esqueço</h4><p>Eu me olhava no espelho e não me enxergava mais. Decidi voltar a me cuidar e me reencontrei. É isso que eu quero que você sinta aqui. Foi também o ano em que decidi: a partir de agora, meu nome é a minha marca.</p></div></li>
+            <li><span class="hist-ano">2021</span><div><h4>O estúdio virou clínica</h4><p>E o sonho ficou maior.</p></div></li>
+            <li><span class="hist-ano">2024</span><div><h4>Portas abertas, juntos</h4><p>Em 28 de setembro abrimos o novo endereço, na Rua 14 de Julho, onde a clínica e a VaptVupt Escovas e Unhas passaram a dividir o mesmo espaço. Ao meu lado, o Jean, meu sócio e amigo desde 2016. Um sonho construído a quatro mãos.</p></div></li>
+            <li><span class="hist-ano">2024</span><div><h4>Prêmio Jovem Empresário</h4><p>Em dezembro, nos 40 anos da AJE Porto Alegre, subi no palco para receber o prêmio. Foi impossível não olhar para trás. Era o ano da enchente no Rio Grande do Sul, e eu fiz questão de dizer: esse prêmio era de todos nós.</p></div></li>
+          </ol>
+          <div class="hist-fim">
+            <p class="hist-frase">A estética deveria revelar quem você é, não apagar a sua identidade. Por isso eu escolho cada tecnologia e cada especialista que toca no seu rosto.</p>
+            <p class="hist-assina">E essa história ainda está sendo escrita.</p>
+            <button class="lk-sub hist-fecha" type="button">Fechar a história</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -427,6 +456,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="home.js?v=15"></script>
+<script src="home.js?v=16"></script>
 </body>
 </html>

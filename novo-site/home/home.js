@@ -333,6 +333,33 @@
     });
 
 
+    /* a história da Luana: abre e fecha pelo botão do bloco da fundadora */
+    var hBtn = document.querySelector('.hist-abre');
+    var hist = document.querySelector('.historia');
+    if (hBtn && hist) {
+      var hTxt = hBtn.querySelector('span');
+      function historia(abre) {
+        hist.classList.toggle('aberta', abre);
+        hBtn.setAttribute('aria-expanded', String(abre));
+        hTxt.textContent = abre ? 'Fechar a história' : 'Conhecer a história da Luana';
+        if (abre) {
+          hist.removeAttribute('inert');
+          if (window.gsap) gsap.fromTo(hist.querySelectorAll('.hist-cab, .hist-linha li, .hist-fim'),
+            { opacity: 0, y: 18, filter: 'blur(6px)' },
+            { opacity: 1, y: 0, filter: 'blur(0px)', duration: .9, stagger: .07, delay: .15, ease: 'power3.out', clearProps: 'filter' });
+        } else {
+          hist.setAttribute('inert', '');
+          var y = hBtn.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - window.innerHeight * .45;
+          if (lenis) lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+      hBtn.addEventListener('click', function () { historia(!hist.classList.contains('aberta')); });
+      document.querySelector('.hist-fecha').addEventListener('click', function () { historia(false); });
+      hist.addEventListener('transitionend', function (e) {
+        if (e.target === hist && window.ScrollTrigger) ScrollTrigger.refresh();
+      });
+    }
+
     /* trilhos: arrastar com o mouse */
     function arrastavel(trilho) {
       if (!trilho) return;
