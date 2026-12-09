@@ -73,25 +73,11 @@
   });
 
   /* =================================================================
-     ABERTURA: monograma, cortina e entrada do cartão
+     ABERTURA: a página abre direto, só com a entrada do cartão
      ================================================================= */
-  var jaViu = false;
-  try { jaViu = sessionStorage.getItem('lf-abertura') === '1'; sessionStorage.setItem('lf-abertura', '1'); } catch (e) {}
-
-  var abertura = gsap.timeline({ defaults: { ease: 'expo.inOut' } });
-  if (!jaViu) {
-    abertura
-      .fromTo('.loader-mono', { opacity: 0, y: 18, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .9, ease: 'power3.out' }, .1)
-      .to('.loader-linha i', { scaleX: 1, duration: 1.1 }, .35)
-      .to('.loader-txt', { opacity: 1, duration: .7, ease: 'power2.out' }, .6)
-      .to(['.loader-mono', '.loader-txt', '.loader-linha'], { opacity: 0, y: -10, duration: .5, ease: 'power2.in', stagger: .04 }, 1.55);
-  }
-  abertura
-    .to('.loader-a', { yPercent: -101, duration: 1.1 }, jaViu ? 0 : 1.85)
-    .to('.loader-b', { yPercent: 101, duration: 1.1 }, '<')
-    .add(function () { body.classList.remove('carregando'); if (lenis) lenis.start(); }, '<.3')
-    .add(heroEntrada(), '<')
-    .add(function () { var l = document.querySelector('.loader'); if (l) l.remove(); });
+  body.classList.remove('carregando');
+  if (lenis) lenis.start();
+  heroEntrada();
 
   function desfoca(alvos, extra) {
     return Object.assign({ opacity: 0, filter: 'blur(12px)', y: 22 }, extra || {});
@@ -101,7 +87,8 @@
     var celular = !desk.matches;
     tl.fromTo('.hero-cartao', { clipPath: 'inset(6% 5% 6% 5% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.6, ease: 'expo.inOut', clearProps: 'clipPath' }, 0)
       .fromTo('.hero-img img', { scale: 1.28 }, { scale: 1.06, duration: 2.8, ease: 'expo.out' }, 0)
-      .fromTo('.hero-foto', celular ? { y: 30 } : { opacity: 0 }, { xPercent: 0, y: 0, opacity: 1, duration: 2, ease: 'expo.out' }, .1)
+      .fromTo('.hero-foto', celular ? { opacity: 0, y: 60, clipPath: 'inset(22% 0% 0% 0%)' } : { opacity: 0 },
+        celular ? { opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: 2.2, ease: 'expo.out', clearProps: 'clipPath' } : { opacity: 1, duration: 2, ease: 'expo.out' }, celular ? .9 : .1)
       .fromTo('.hero-recorte', { yPercent: 80, rotate: 4 }, { yPercent: 0, rotate: -9, duration: 1.6, ease: 'expo.out' }, .9)
       .fromTo('.hero-txt > :not(.hero-titulo)', desfoca(), { opacity: 1, filter: 'blur(0px)', y: 0, duration: 1.3, stagger: .1, clearProps: 'filter' }, .55)
       .fromTo('.hero-titulo .ln', { opacity: 0, filter: 'blur(14px)', y: 26 }, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 1.4, stagger: .12, clearProps: 'filter' }, .7)
@@ -322,8 +309,8 @@
   /* =================================================================
      RODAPÉ: o nome sobe do papel
      ================================================================= */
-  gsap.fromTo('.rod-nome', { yPercent: 70 }, { yPercent: 0, ease: 'none',
-    scrollTrigger: { trigger: '.rod-gigante', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  gsap.fromTo('.rod-gigante', { yPercent: 35, opacity: 0 }, { yPercent: 0, opacity: 1, ease: 'none',
+    scrollTrigger: { trigger: '.rod-gigante', start: 'top bottom', end: 'bottom 92%', scrub: true } });
 
   /* botão magnético */
   if (fino) {

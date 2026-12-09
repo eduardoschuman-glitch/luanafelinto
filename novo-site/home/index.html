@@ -11,23 +11,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Montserrat:ital,wght@0,200;0,300;0,400;1,300&family=Monsieur+La+Doulaise&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="../assets/img/hero-luana-larga-2000.webp" imagesrcset="../assets/img/hero-luana-larga-1400.webp 1400w, ../assets/img/hero-luana-larga-2000.webp 2000w, ../assets/img/hero-luana-larga-2800.webp 2800w" imagesizes="100vw" media="(min-width:801px)">
-<link rel="preload" as="image" href="../assets/img/hero-luana-m-1100.webp" imagesrcset="../assets/img/hero-luana-m-700.webp 700w, ../assets/img/hero-luana-m-1100.webp 1100w, ../assets/img/hero-luana-m-1500.webp 1500w" imagesizes="100vw" media="(max-width:800px)">
+<link rel="preload" as="image" href="../assets/img/hero-luana-quad-1100.webp" imagesrcset="../assets/img/hero-luana-quad-700.webp 700w, ../assets/img/hero-luana-quad-1100.webp 1100w, ../assets/img/hero-luana-quad-1360.webp 1360w" imagesizes="100vw" media="(max-width:800px)">
 <link rel="stylesheet" href="../assets/css/base.css?v=9">
-<link rel="stylesheet" href="home.css?v=12">
+<link rel="stylesheet" href="home.css?v=16">
 </head>
-<body class="carregando" data-tema="escuro">
+<body data-tema="escuro">
 <script>document.documentElement.classList.add('js');</script>
-
-<!-- ===== Abertura (cortina com monograma) ===== -->
-<div class="loader" aria-hidden="true">
-  <div class="loader-painel loader-a"></div>
-  <div class="loader-painel loader-b"></div>
-  <div class="loader-centro">
-    <img src="../assets/logo/monograma-lf-dourado.png" alt="" class="loader-mono">
-    <span class="loader-linha"><i></i></span>
-    <span class="loader-txt">Beauty Clinic</span>
-  </div>
-</div>
 
 <div class="cursor" aria-hidden="true"><span>Ver</span></div>
 
@@ -74,7 +63,7 @@
       <div class="hero-papel" aria-hidden="true"></div>
       <div class="hero-img">
         <picture>
-          <source media="(max-width:800px)" srcset="../assets/img/hero-luana-m-700.webp 700w, ../assets/img/hero-luana-m-1100.webp 1100w, ../assets/img/hero-luana-m-1500.webp 1500w" sizes="100vw">
+          <source media="(max-width:800px)" srcset="../assets/img/hero-luana-quad-700.webp 700w, ../assets/img/hero-luana-quad-1100.webp 1100w, ../assets/img/hero-luana-quad-1360.webp 1360w" sizes="100vw">
           <img src="../assets/img/hero-luana-larga-2000.webp" srcset="../assets/img/hero-luana-larga-1400.webp 1400w, ../assets/img/hero-luana-larga-2000.webp 2000w, ../assets/img/hero-luana-larga-2800.webp 2800w" sizes="100vw" alt="Luana Felinto de terno rosé diante de uma parede clara com luz do fim de tarde" width="2800" height="1188" fetchpriority="high">
         </picture>
       </div>
@@ -462,31 +451,27 @@
 </main>
 
 <!-- ===== Rodapé ===== -->
-<footer class="rodape" data-tema="claro">
+<footer class="rodape" data-tema="escuro">
   <div class="wrap">
-    <div class="rod-grade">
-      <div class="rod-marca-peq">
+    <div class="rod-topo">
+      <div class="rod-marca">
         <img src="../assets/logo/monograma-lf-dourado.png" alt="Luana Felinto Beauty Clinic" width="195" height="324" loading="lazy">
-        <p>Estética avançada em Porto Alegre.</p>
+        <p>Estética avançada na Boa Vista, em Porto Alegre. Rua 14 de Julho, 431, Sobreloja.</p>
       </div>
-      <div>
-        <h4>Tratamentos</h4>
-        <ul><li>Sobrancelhas e cílios</li><li>Depilação</li><li>Corpo</li><li>Pele e rejuvenescimento</li><li>Micropigmentação e remoção</li><li>Injetáveis</li></ul>
-      </div>
-      <div>
-        <h4>Programas</h4>
-        <ul><li><a href="https://luanafelintobeautyclinic.com/clubedobotox/" target="_blank" rel="noopener">Clube do Botox</a></li><li><a href="https://luanafelintobeautyclinic.com/lisaoanotodo/" target="_blank" rel="noopener">Lisa o Ano Todo</a></li><li><a href="https://luanafelintobeautyclinic.com/exogrow/" target="_blank" rel="noopener">Sérum EXOGROW</a></li></ul>
-      </div>
-      <div>
-        <h4>Contato</h4>
-        <ul><li>Rua 14 de Julho, 431, Sobreloja<br>Boa Vista, Porto Alegre</li><li><a href="#" class="js-zap" target="_blank" rel="noopener">(51) 99373-4545</a></li><li><a href="https://www.instagram.com/luanafelintobeauty/" target="_blank" rel="noopener">@luanafelintobeauty</a></li><li><a href="mailto:contato@luanafelintobeautyclinic.com">contato@luanafelintobeautyclinic.com</a></li></ul>
+      <nav class="rod-col" aria-label="Página">
+        <a href="#tratamentos">Tratamentos</a><a href="#clinica">A clínica</a><a href="#resultados">Resultados</a><a href="#clubes">Programas</a><a href="#contato">Contato</a>
+      </nav>
+      <div class="rod-col">
+        <a href="#" class="js-zap" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/luanafelintobeauty/" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:contato@luanafelintobeautyclinic.com">E-mail</a>
       </div>
     </div>
-    <div class="rod-base"><span>© 2026 Luana Felinto Beauty Clinic</span><span>Porto Alegre, RS</span></div>
-  </div>
-  <div class="rod-gigante" aria-hidden="true">
-    <div class="rod-papel"></div>
-    <span class="rod-nome">Luana Felinto</span>
+    <p class="rod-gigante" aria-hidden="true">Luana Felinto</p>
+    <div class="rod-base">
+      <p>© 2026 Luana Felinto Beauty Clinic.</p>
+      <p>O lugar para mulheres exigentes.</p>
+    </div>
   </div>
 </footer>
 
@@ -497,6 +482,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="home.js?v=11"></script>
+<script src="home.js?v=13"></script>
 </body>
 </html>

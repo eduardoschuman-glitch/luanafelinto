@@ -7,19 +7,9 @@
 /* ===== Estados antes do JS ===== */
 .js [data-rv]:not(.visto){opacity:0;filter:blur(10px);transform:translateY(18px)}
 .js .hero-txt > :not(.hero-titulo),.js .hero-titulo .ln,.js .hero-legenda,.js .hero-nota{opacity:0}
-html:not(.js) .loader{display:none}
 .carregando{overflow:hidden}
 
 /* ===== Abertura (cortina) ===== */
-.loader{position:fixed;inset:0;z-index:100;pointer-events:none}
-.loader-painel{position:absolute;left:0;right:0;height:50.5%;background:var(--cafe)}
-.loader-a{top:0}
-.loader-b{bottom:0}
-.loader-centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
-.loader-mono{width:64px;height:auto;opacity:0}
-.loader-linha{width:160px;height:1px;background:rgba(185,164,145,.25);overflow:hidden}
-.loader-linha i{display:block;height:100%;background:var(--taupe);transform:scaleX(0);transform-origin:left}
-.loader-txt{font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:rgba(250,247,242,.8);opacity:0;padding-left:.5em}
 
 /* cursor "Ver" */
 .cursor{
@@ -408,24 +398,22 @@ html:not(.js) .loader{display:none}
 .final-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 
 /* =====================================================================
-   RODAPÉ com o nome gigante em papel rasgado
+   RODAPÉ no estilo do Beauty Club: café, colunas e o nome gigante em degradê
    ===================================================================== */
-.rodape{color:var(--tx);font-size:14px}
-.rod-grade{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:40px;padding:60px 0 50px;border-top:1px solid var(--linha)}
-.rod-marca-peq img{width:40px;height:auto;margin-bottom:16px}
-.rod-marca-peq p{color:var(--tx2);max-width:24ch}
-.rodape h4{font-family:var(--f-titulo);font-weight:400;font-size:15px;margin-bottom:16px;color:var(--tx)}
-.rodape li{margin-bottom:10px;color:var(--tx2)}
-.rodape a:hover{color:var(--vinho)}
-.rod-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 0 40px;font-size:12px;color:var(--tx2)}
-.rod-gigante{position:relative;height:clamp(130px,18vw,290px);overflow:hidden}
-.rod-gigante::before,.rod-papel{position:absolute;left:0;right:0;bottom:0;top:0;content:""}
-.rod-gigante::before{background:var(--creme);top:-10px;-webkit-mask:url(../assets/img/rasgo-topo-b.svg?v=2) 0 0/100% 100% no-repeat;mask:url(../assets/img/rasgo-topo-b.svg?v=2) 0 0/100% 100% no-repeat}
-.rod-papel{background:var(--cafe);top:8px;-webkit-mask:url(../assets/img/rasgo-topo-a.svg?v=2) 0 0/100% 100% no-repeat;mask:url(../assets/img/rasgo-topo-a.svg?v=2) 0 0/100% 100% no-repeat}
-.rod-nome{
-  position:absolute;left:50%;bottom:-.2em;transform:translateX(-50%);white-space:nowrap;
-  font-family:var(--f-titulo);font-weight:400;font-size:11.6vw;line-height:1;letter-spacing:-.01em;color:var(--areia);opacity:.92;
+.rodape{color:var(--areia);padding:clamp(70px,7vw,100px) 0 32px;overflow:hidden}
+.rod-topo{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+.rod-marca{display:flex;flex-direction:column;gap:22px;max-width:340px;color:rgba(250,247,242,.68);font-size:15px;line-height:1.6}
+.rod-marca img{width:auto;height:88px;align-self:flex-start}
+.rod-col{display:flex;flex-direction:column;gap:12px;font-size:15px;font-weight:400;letter-spacing:.02em}
+.rod-col a{color:var(--areia);opacity:.82;transition:opacity .3s,color .3s;width:max-content}
+.rod-col a:hover{opacity:1;color:var(--taupe)}
+.rod-gigante{
+  margin:clamp(50px,6vw,90px) 0 0;font-family:var(--f-titulo);font-weight:400;text-transform:uppercase;
+  font-size:clamp(30px,9.3vw,146px);letter-spacing:-.01em;line-height:.9;white-space:nowrap;text-align:center;
+  background:linear-gradient(180deg,rgba(185,164,145,.62) 0%,rgba(185,164,145,.05) 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;will-change:transform;
 }
+.rod-base{margin-top:36px;padding-top:24px;border-top:1px solid rgba(250,247,242,.14);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(250,247,242,.58)}
 
 /* =====================================================================
    RESPONSIVO
@@ -475,34 +463,35 @@ html:not(.js) .loader{display:none}
   .clubes-grade{grid-template-columns:1fr;gap:16px}
   .contato-cartao{grid-template-columns:1fr}
   .dados{grid-template-columns:1fr}
-  .rod-grade{grid-template-columns:1fr 1fr;gap:34px 24px}
-  .rod-grade > div:first-child{grid-column:1/-1}
+  .rod-topo{grid-template-columns:1fr 1fr}
+  .rod-marca{grid-column:1/-1}
 }
 @media (max-width:800px){
   .hero{padding:var(--topo) 0 0}
-  .hero-cartao{height:auto;min-height:0;max-height:none;border-radius:0;display:flex;flex-direction:column;background:var(--cafe)}
+  .hero-cartao{height:auto;min-height:0;max-height:none;border-radius:0;display:flex;flex-direction:column;background:var(--cafe);overflow:visible}
   .hero-luz{display:none}
-  .hero-foto{position:relative;width:100%;height:min(122vw,78svh);filter:drop-shadow(0 16px 24px rgba(0,0,0,.35))}
-  .hero-papel{inset:0 0 -12px 0;-webkit-mask-image:url(../assets/img/rasgo-baixo-b.svg?v=2);mask-image:url(../assets/img/rasgo-baixo-b.svg?v=2)}
-  .hero-img{-webkit-mask-image:url(../assets/img/rasgo-baixo-a.svg?v=2);mask-image:url(../assets/img/rasgo-baixo-a.svg?v=2)}
-  .hero-img img{object-position:60% 30%}
-  .hero-nota{top:auto;bottom:16%;right:auto;left:6%;color:rgba(250,247,242,.85)}
-  .hero-legenda{bottom:9%}
-  .hero-recorte{display:none}
-  .hero-txt{position:relative;left:auto;top:auto;transform:none;width:100%;padding:34px var(--margem) 10px;gap:20px}
+  .hero-txt{order:1;position:relative;left:auto;top:auto;transform:none;width:100%;padding:26px var(--margem) 0;gap:20px;z-index:2}
+  .hero-foto{order:2;position:relative;width:100%;aspect-ratio:1/1.04;height:auto;margin-top:22px;filter:none}
+  .hero-papel,.hero-recorte,.hero-legenda{display:none}
+  .hero-img{-webkit-mask:none;mask:none}
+  .hero-img img{object-position:50% 0%}
+  /* a foto nasce do fundo café, sem corte seco */
+  .hero-img::before{content:"";position:absolute;inset:-2px 0 auto 0;height:24%;z-index:1;pointer-events:none;
+    background:linear-gradient(to bottom,var(--cafe) 0%,rgba(59,42,34,.7) 30%,rgba(59,42,34,.22) 68%,rgba(59,42,34,0) 100%)}
+  .hero-img::after{height:22%;background:linear-gradient(to top,rgba(59,42,34,.6),transparent)}
+  .hero-nota{top:auto;bottom:7%;right:auto;left:var(--margem);color:rgba(250,247,242,.88)}
   .hero-titulo{font-size:clamp(34px,10.4vw,48px)}
   .pilula-trilho{width:auto;flex:1;min-width:0}
   .pilula{width:100%}
   .tecs{padding-top:40px}
 }
 @media (max-width:600px){
-  .rod-grade{grid-template-columns:1fr;gap:30px}
   .tecs-lista{gap:10px 24px}
   .tecs-lista li{font-size:15px}
   .manif-txt{font-size:clamp(27px,8vw,36px)}
   .vcard-faixa{flex-direction:column;align-items:flex-start;gap:2px}
   .vcard-faixa span:last-child{text-align:left}
   .hero-acoes{width:100%}
-  .hero-acoes .btn{flex:1}
+  .hero-acoes .btn{flex:1;padding-left:10px;padding-right:10px;letter-spacing:.1em}
   .final-acoes .btn{flex:1}
 }
