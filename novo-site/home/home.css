@@ -154,18 +154,18 @@
   display:grid;grid-template-columns:minmax(280px,27%) minmax(0,1fr);gap:clamp(28px,3vw,48px);
   padding-left:calc(max((100vw - var(--max)) / 2, 0px) + var(--margem));
 }
-.clinica-esq{display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:clamp(480px,62vh,620px)}
+.clinica-esq{display:flex;flex-direction:column;justify-content:space-between;gap:48px}
 .clinica-esq .titulo{font-size:clamp(30px,3vw,46px);margin:16px 0 18px}
 
 .clinica-trilho{
-  display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  display:flex;align-items:flex-start;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
   padding:0 var(--margem) 8px 0;scrollbar-width:none;cursor:grab;outline:none;
 }
 .clinica-trilho::-webkit-scrollbar{display:none}
 .clinica-trilho.arrastando{cursor:grabbing;scroll-snap-type:none}
 .clinica-trilho.arrastando *{pointer-events:none}
-.ccard{flex:0 0 clamp(270px,25vw,370px);scroll-snap-align:start;background:var(--creme);border-radius:var(--raio);padding:12px 12px 20px;user-select:none}
-.ccard-img{aspect-ratio:4/4.6;border-radius:9px;overflow:hidden}
+.ccard{flex:0 0 clamp(300px,34vw,520px);scroll-snap-align:start;background:var(--creme);border-radius:var(--raio);padding:12px 12px 20px;user-select:none}
+.ccard-img{aspect-ratio:3/2;border-radius:9px;overflow:hidden}
 .ccard-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease);-webkit-user-drag:none}
 .ccard:hover .ccard-img img{transform:scale(1.05)}
 .ccard figcaption{padding:20px 8px 0}
@@ -271,7 +271,7 @@
 .seta svg{width:17px;height:17px}
 .seta:hover{background:var(--cafe);border-color:var(--cafe);color:var(--areia)}
 .res-trilho{
-  display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  display:flex;align-items:flex-start;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
   padding:0 var(--margem) 10px calc(max((100vw - var(--max)) / 2, 0px) + var(--margem));
   scroll-padding-left:calc(max((100vw - var(--max)) / 2, 0px) + var(--margem));
   scrollbar-width:none;cursor:grab;outline:none;
@@ -415,7 +415,7 @@
   .clinica-grade{grid-template-columns:1fr;padding-left:0}
   .clinica-esq{min-height:0;padding:0 var(--margem)}
   .clinica-trilho{padding-left:var(--margem);scroll-padding-left:var(--margem)}
-  .ccard{flex-basis:78vw}
+  .ccard{flex-basis:86vw}
   .depo-grade{grid-template-columns:1fr;gap:40px}
   .depo-foto{order:-1;max-height:none}
   .hist-linha li{grid-template-columns:1fr;gap:8px;padding:22px 0}
