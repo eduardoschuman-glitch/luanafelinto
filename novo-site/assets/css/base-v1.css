@@ -1,0 +1,169 @@
+/* Luana Felinto Beauty Clinic · base comum a todas as páginas do site novo
+   Paleta e tipografia do design system da marca (sem verde, sem ouro velho). */
+
+:root{
+  --areia:#FAF7F2;
+  --creme:#EFE6DA;
+  --taupe:#B9A491;
+  --cafe:#3B2A22;
+  --vinho:#5C1223;
+  --branco:#FFFFFF;
+  --cafe-70:rgba(59,42,34,.72);
+  --cafe-55:rgba(59,42,34,.58);
+  --linha:rgba(185,164,145,.55);
+
+  --f-titulo:'Cinzel', 'Times New Roman', serif;
+  --f-texto:'Montserrat', system-ui, sans-serif;
+  --f-script:'Monsieur La Doulaise', cursive;
+
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-io:cubic-bezier(.76,0,.24,1);
+  --margem:clamp(20px,5vw,72px);
+  --max:1360px;
+  --topo:84px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto;overflow-x:clip}
+body{
+  margin:0;background:var(--areia);color:var(--cafe);
+  font-family:var(--f-texto);font-weight:300;font-size:16px;line-height:1.7;letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;overflow-x:clip;
+}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3,p,figure{margin:0}
+::selection{background:var(--vinho);color:var(--branco)}
+
+/* html.lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--margem)}
+
+/* ===== Tipografia ===== */
+.rotulo{
+  display:inline-flex;align-items:center;gap:14px;
+  font-family:var(--f-texto);font-weight:300;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cafe-70);
+}
+.rotulo::before{content:"";width:34px;height:1px;background:var(--taupe)}
+.titulo{
+  font-family:var(--f-titulo);font-weight:400;text-transform:uppercase;letter-spacing:.07em;line-height:1.14;
+  font-size:clamp(30px,4.4vw,62px);color:var(--cafe);
+}
+.apoio{font-weight:300;font-size:clamp(15px,1.25vw,18px);line-height:1.75;color:var(--cafe-70);max-width:52ch}
+
+/* linhas com máscara para o texto subir */
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln > span{display:block;will-change:transform}
+
+/* ===== Botões ===== */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  height:56px;padding:0 30px;border-radius:999px;overflow:hidden;isolation:isolate;
+  font-family:var(--f-texto);font-weight:400;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;
+  transition:color .5s var(--ease),border-color .5s var(--ease);
+}
+.btn::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  transform:translateY(101%);transition:transform .6s var(--ease);
+}
+.btn:hover::before{transform:translateY(0)}
+.btn svg{width:16px;height:16px;flex:none;transition:transform .5s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-vinho{background:var(--vinho);color:var(--branco)}
+.btn-vinho::before{background:var(--cafe)}
+.btn-linha{border:1px solid var(--cafe);color:var(--cafe)}
+.btn-linha::before{background:var(--cafe)}
+.btn-linha:hover{color:var(--branco)}
+.btn-claro{background:var(--areia);color:var(--cafe)}
+.btn-claro::before{background:var(--creme)}
+.btn-linha-claro{border:1px solid rgba(255,255,255,.6);color:var(--branco)}
+.btn-linha-claro::before{background:var(--branco)}
+.btn-linha-claro:hover{color:var(--cafe)}
+
+/* ===== Cabeçalho ===== */
+.topo{
+  position:fixed;inset:0 0 auto 0;z-index:60;height:var(--topo);
+  display:flex;align-items:center;
+  transition:background .5s var(--ease),box-shadow .5s var(--ease),transform .6s var(--ease),height .5s var(--ease);
+}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:none}
+.topo.solido{background:rgba(250,247,242,.86);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 var(--linha);height:72px}
+.topo.some{transform:translateY(-100%)}
+.marca img{height:46px;width:auto;transition:height .5s var(--ease)}
+.topo.solido .marca img{height:40px}
+.menu{display:flex;align-items:center;gap:clamp(18px,2.4vw,38px)}
+.menu a.lk{
+  position:relative;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:400;color:var(--cafe);
+  padding:6px 0;
+}
+.menu a.lk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--vinho);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.menu a.lk:hover::after{transform:scaleX(1);transform-origin:left}
+.topo .btn{height:46px;padding:0 22px;font-size:11px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--linha);position:relative}
+.burger span{position:absolute;left:14px;right:14px;height:1px;background:var(--cafe);transition:transform .5s var(--ease),opacity .3s}
+.burger span:nth-child(1){top:19px}
+.burger span:nth-child(2){top:26px}
+.menu-aberto .burger span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+.menu-aberto .burger span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
+
+/* menu de celular */
+.gaveta{
+  position:fixed;inset:0;z-index:55;background:var(--cafe);color:var(--branco);
+  clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease-io);
+  display:flex;flex-direction:column;justify-content:center;padding:110px var(--margem) 40px;
+}
+.menu-aberto .gaveta{clip-path:inset(0 0 0 0)}
+.gaveta a.gl{
+  display:block;overflow:hidden;font-family:var(--f-titulo);text-transform:uppercase;letter-spacing:.08em;
+  font-size:clamp(26px,8vw,40px);line-height:1.5;
+}
+.gaveta a.gl span{display:block;transform:translateY(110%);transition:transform .8s var(--ease)}
+.menu-aberto .gaveta a.gl span{transform:none}
+.menu-aberto .gaveta a.gl:nth-child(2) span{transition-delay:.06s}
+.menu-aberto .gaveta a.gl:nth-child(3) span{transition-delay:.12s}
+.menu-aberto .gaveta a.gl:nth-child(4) span{transition-delay:.18s}
+.menu-aberto .gaveta a.gl:nth-child(5) span{transition-delay:.24s}
+.gaveta .gaveta-rodape{margin-top:46px;font-size:13px;letter-spacing:.12em;color:rgba(255,255,255,.75);opacity:0;transition:opacity .6s .35s}
+.menu-aberto .gaveta .gaveta-rodape{opacity:1}
+.menu-aberto .topo.some{transform:none}
+.menu-aberto .topo{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.menu-aberto .topo .marca img{filter:brightness(1.15)}
+.menu-aberto .burger{border-color:rgba(255,255,255,.4)}
+.menu-aberto .burger span{background:var(--branco)}
+
+@media (max-width:1020px){
+  .menu .lk{display:none}
+  .burger{display:block}
+  .topo .btn{display:none}
+}
+
+/* ===== Rodapé ===== */
+.rodape{background:var(--cafe);color:rgba(255,255,255,.78);padding:90px 0 36px;font-size:14px}
+.rodape .grade{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px}
+.rodape img.logo{width:220px;height:auto;margin-bottom:22px}
+.rodape h4{margin:0 0 18px;font-family:var(--f-texto);font-weight:400;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--branco)}
+.rodape li{margin-bottom:10px}
+.rodape a:hover{color:var(--branco)}
+.rodape .base{margin-top:70px;padding-top:26px;border-top:1px solid rgba(185,164,145,.35);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.6)}
+@media (max-width:860px){
+  .rodape .grade{grid-template-columns:1fr 1fr;gap:38px 28px}
+  .rodape .grade > div:first-child{grid-column:1/-1}
+}
+
+/* WhatsApp flutuante */
+.zap{
+  position:fixed;right:22px;bottom:22px;z-index:50;width:58px;height:58px;border-radius:50%;
+  background:var(--vinho);color:var(--branco);display:grid;place-items:center;
+  box-shadow:0 14px 34px -14px rgba(92,18,35,.65);transform:scale(0);transition:transform .6s var(--ease)
+}
+.zap.on{transform:scale(1)}
+.zap svg{width:26px;height:26px}
+.zap::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(92,18,35,.35);animation:pulso 2.8s infinite var(--ease)}
+@keyframes pulso{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){.zap::after{animation:none}}
