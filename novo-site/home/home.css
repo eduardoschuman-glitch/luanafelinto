@@ -343,6 +343,9 @@
 .sx-btn{display:inline-flex;align-items:center;gap:12px;margin-top:28px;height:50px;padding:0 26px;white-space:nowrap;transition:background-color .35s,color .35s}
 .sx-seta{display:inline-block;font-family:Arial,sans-serif;transition:transform .45s var(--ease)}
 .sx:hover .sx-seta{transform:translateX(4px)}
+.sx-preco{margin-top:24px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;line-height:1}
+.sx-preco span{font-size:13px;line-height:1.4}
+.sx-preco + .sx-btn{margin-top:22px}
 .sx-foto{width:100%;height:0;min-height:100%;object-fit:cover;border-radius:10px}
 
 /* Clube do Botox: o café escuro da página, Cinzel e botão em pílula */
@@ -351,6 +354,8 @@
 .sx-botox .sx-rot{color:var(--taupe)}
 .sx-botox h3{font-family:var(--f-titulo);font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1.05;letter-spacing:.02em}
 .sx-botox p{color:rgba(250,247,242,.72)}
+.sx-botox .sx-preco{font-family:var(--f-texto);font-weight:200;font-size:clamp(48px,4.6vw,68px);letter-spacing:-.02em;color:var(--areia)}
+.sx-botox .sx-preco span{max-width:20ch;color:rgba(250,247,242,.62);padding-left:14px;border-left:1px solid rgba(250,247,242,.25)}
 .sx-botox .sx-btn{border-radius:999px;background:var(--areia);color:var(--cafe);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase}
 .sx-botox:hover .sx-btn{background:#fff}
 
@@ -364,6 +369,8 @@
 .sx-lisa h3{margin-top:18px;font-family:var(--f-titulo);font-weight:400;font-size:clamp(30px,2.8vw,44px);letter-spacing:.08em;line-height:1.1}
 .sx-traco{display:block;width:70px;height:1px;background:rgba(255,255,255,.55);margin-top:22px}
 .sx-lisa p{color:rgba(255,255,255,.88)}
+.sx-lisa .sx-preco{justify-content:center;font-family:var(--f-titulo);font-size:clamp(28px,2.4vw,36px);letter-spacing:.04em;color:#fff}
+.sx-lisa .sx-preco span{font-family:var(--f-texto);font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.8)}
 .sx-lisa .sx-btn{background:var(--areia);color:var(--cafe);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;border-radius:2px}
 .sx-lisa:hover .sx-btn{background:#fff}
 
@@ -372,6 +379,8 @@
 .sx-vapt .sx-rot{color:#CEA76F;font-size:12.5px;font-weight:500;letter-spacing:.16em}
 .sx-vapt h3{font-size:clamp(30px,2.6vw,42px);font-weight:500;letter-spacing:-.035em;line-height:1.05}
 .sx-vapt p{font-size:16px;color:rgba(247,242,236,.76)}
+.sx-vapt .sx-preco{font-size:clamp(34px,3vw,46px);font-weight:500;letter-spacing:-.04em;color:#F7F2EC}
+.sx-vapt .sx-preco span{font-size:15px;font-weight:400;letter-spacing:0;opacity:.7}
 .sx-vapt .sx-btn{background:#F7F2EC;color:#16331F;border-radius:2px;font-size:15px;font-weight:500}
 .sx-vapt:hover .sx-btn{background:#fff}
 
