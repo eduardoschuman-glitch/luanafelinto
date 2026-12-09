@@ -19,7 +19,10 @@
 
   /* ---------- WhatsApp em todos os botões ---------- */
   var zapUrl = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(MSG);
-  document.querySelectorAll('.js-zap').forEach(function (a) { a.href = zapUrl; });
+  document.querySelectorAll('.js-zap').forEach(function (a) {
+    var assunto = a.getAttribute('data-assunto');
+    a.href = assunto ? 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Olá! Vim pelo site e quero saber mais sobre ' + assunto + '.') : zapUrl;
+  });
 
   /* ---------- Sem GSAP: mostra tudo e sai ---------- */
   if (!temGsap) {
@@ -89,12 +92,9 @@
       .fromTo('.hero-img img', { scale: 1.28 }, { scale: 1.06, duration: 2.8, ease: 'expo.out' }, 0)
       .fromTo('.hero-foto', celular ? { opacity: 0, y: 60, clipPath: 'inset(22% 0% 0% 0%)' } : { opacity: 0 },
         celular ? { opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: 2.2, ease: 'expo.out', clearProps: 'clipPath' } : { opacity: 1, duration: 2, ease: 'expo.out' }, celular ? .9 : .1)
-      .fromTo('.hero-recorte', { yPercent: 80, rotate: 4 }, { yPercent: 0, rotate: -9, duration: 1.6, ease: 'expo.out' }, .9)
       .fromTo('.hero-txt > :not(.hero-titulo)', desfoca(), { opacity: 1, filter: 'blur(0px)', y: 0, duration: 1.3, stagger: .1, clearProps: 'filter' }, .55)
       .fromTo('.hero-titulo .ln', { opacity: 0, filter: 'blur(14px)', y: 26 }, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 1.4, stagger: .12, clearProps: 'filter' }, .7)
-      .fromTo(['.hero-legenda', '.hero-nota'], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 1.2, stagger: .15 }, 1.3)
-      .add(respira, 2.6)
-      .add(giraNota, 1.4);
+      .add(respira, 2.6);
     return tl;
   }
   /* a foto "respira" devagar, como o vídeo de abertura da referência */
@@ -102,18 +102,6 @@
     gsap.to('.hero-img img', { scale: 1, duration: 16, ease: 'sine.inOut', yoyo: true, repeat: -1 });
   }
 
-  /* nomes das tecnologias trocando na parede */
-  function giraNota() {
-    var itens = gsap.utils.toArray('.nota-gira b');
-    if (!itens.length) return;
-    var i = 0;
-    gsap.set(itens[0], { opacity: 1 });
-    setInterval(function () {
-      var a = itens[i]; i = (i + 1) % itens.length; var b = itens[i];
-      gsap.to(a, { opacity: 0, filter: 'blur(6px)', y: -6, duration: .6, ease: 'power2.in' });
-      gsap.fromTo(b, { opacity: 0, filter: 'blur(6px)', y: 6 }, { opacity: 1, filter: 'blur(0px)', y: 0, duration: .8, ease: 'power2.out', delay: .45 });
-    }, 2800);
-  }
 
   /* a foto do hero desce um pouco mais devagar que a página */
   gsap.to('.hero-img picture', {
@@ -168,27 +156,6 @@
     gsap.fromTo(p, { y: 40 }, { y: -40, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  /* =================================================================
-     CLÍNICA: números que giram
-     ================================================================= */
-  (function () {
-    var itens = gsap.utils.toArray('.giro-item');
-    var pontos = gsap.utils.toArray('.giro-pontos button');
-    if (!itens.length) return;
-    var atual = -1, timer = null;
-    function mostra(n) {
-      if (n === atual) return;
-      if (atual > -1) gsap.to(itens[atual], { opacity: 0, filter: 'blur(10px)', y: -14, duration: .55, ease: 'power2.in', onComplete: function () { this.targets()[0].style.visibility = 'hidden'; } });
-      gsap.fromTo(itens[n], { opacity: 0, filter: 'blur(10px)', y: 16, visibility: 'visible' }, { opacity: 1, filter: 'blur(0px)', y: 0, duration: .9, ease: 'power3.out', delay: atual > -1 ? .35 : 0 });
-      pontos.forEach(function (b, i) { b.classList.toggle('on', i === n); });
-      atual = n;
-    }
-    function liga() { parar(); timer = setInterval(function () { mostra((atual + 1) % itens.length); }, 3400); }
-    function parar() { if (timer) clearInterval(timer); timer = null; }
-    mostra(0);
-    pontos.forEach(function (b, i) { b.addEventListener('click', function () { mostra(i); liga(); }); });
-    ScrollTrigger.create({ trigger: '.clinica', start: 'top 80%', end: 'bottom top', onToggle: function (s) { s.isActive ? liga() : parar(); } });
-  })();
   gsap.from('.ccard', { opacity: 0, x: 120, filter: 'blur(10px)', duration: 1.3, ease: 'power3.out', stagger: .09, clearProps: 'filter',
     scrollTrigger: { trigger: '.clinica-trilho', start: 'top 85%', once: true } });
 
@@ -208,14 +175,9 @@
   /* =================================================================
      CATEGORIAS
      ================================================================= */
-  gsap.to('.cats-l2', {
-    backgroundPosition: '0% 0', ease: 'none',
-    scrollTrigger: { trigger: '.cats-cab', start: 'top 80%', end: 'bottom 40%', scrub: true }
-  });
 
   var cats = gsap.utils.toArray('.cat');
   var catAtual = 0;
-  var ccAtual = document.querySelector('.cc-atual');
   var ccBarra = document.querySelector('.cc-barra i');
   function videoDa(cat) {
     var nome = cat.getAttribute('data-video');
@@ -236,7 +198,6 @@
     if (n === catAtual && cats[n].classList.contains('ativo')) return;
     cats.forEach(function (c, i) { c.classList.toggle('ativo', i === n); if (i !== n) pausa(c); });
     catAtual = n;
-    if (ccAtual) ccAtual.textContent = '0' + (n + 1);
     toca(cats[n]);
   }
 
@@ -371,20 +332,6 @@
       });
     });
 
-    /* "Ver" sobre as imagens das categorias; o clique ainda não leva a lugar nenhum */
-    var cursor = document.querySelector('.cursor');
-    if (cursor && fino && window.gsap) {
-      var cx = gsap.quickTo(cursor, 'x', { duration: .5, ease: 'power3' });
-      var cy = gsap.quickTo(cursor, 'y', { duration: .5, ease: 'power3' });
-      window.addEventListener('mousemove', function (e) { cx(e.clientX); cy(e.clientY); }, { passive: true });
-      document.querySelectorAll('.cat-quadro, .ccard').forEach(function (el) {
-        el.addEventListener('mouseenter', function () { cursor.classList.add('on'); });
-        el.addEventListener('mouseleave', function () { cursor.classList.remove('on'); });
-      });
-    }
-    document.querySelectorAll('.cat-ver, .cat-quadro').forEach(function (el) {
-      el.addEventListener('click', function (e) { e.preventDefault(); });
-    });
 
     /* trilhos: arrastar com o mouse */
     function arrastavel(trilho) {
@@ -404,13 +351,19 @@
     }
     arrastavel(document.querySelector('.clinica-trilho'));
 
+    /* setas: andam um cartão por vez no trilho indicado */
+    document.querySelectorAll('[data-trilho]').forEach(function (box) {
+      var t = document.querySelector(box.getAttribute('data-trilho'));
+      if (!t) return;
+      function passo() { var f = t.firstElementChild; return f ? f.getBoundingClientRect().width + 18 : 400; }
+      box.querySelector('.seta-prox').addEventListener('click', function () { t.scrollBy({ left: passo(), behavior: 'smooth' }); });
+      box.querySelector('.seta-ant').addEventListener('click', function () { t.scrollBy({ left: -passo(), behavior: 'smooth' }); });
+    });
+
     var trilho = document.querySelector('.res-trilho');
     var barra = document.querySelector('.res-barra i');
     if (trilho) {
       arrastavel(trilho);
-      function passoRes() { var f = trilho.querySelector('.res'); return f ? f.getBoundingClientRect().width + 18 : 400; }
-      document.querySelector('.seta-prox').addEventListener('click', function () { trilho.scrollBy({ left: passoRes(), behavior: 'smooth' }); });
-      document.querySelector('.seta-ant').addEventListener('click', function () { trilho.scrollBy({ left: -passoRes(), behavior: 'smooth' }); });
       function prog() {
         var max = trilho.scrollWidth - trilho.clientWidth;
         var vis = trilho.clientWidth / trilho.scrollWidth;
