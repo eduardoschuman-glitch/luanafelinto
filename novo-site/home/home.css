@@ -387,7 +387,7 @@
 /* =====================================================================
    PRODUTOS: o EXOGROW num cartão próprio
    ===================================================================== */
-.produtos{padding:0 0 clamp(80px,9vw,130px)}
+.produtos{padding:clamp(40px,5vw,80px) 0 clamp(80px,9vw,130px)}
 /* EXOGROW: o visual próprio do sérum, todo preto, foto em preto e branco */
 .produto{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;min-height:520px;padding:16px;border-radius:var(--raio);overflow:hidden;background:#0b0b0b;color:#fff;transition:transform .7s var(--ease)}
 .produto:hover{transform:translateY(-4px)}
