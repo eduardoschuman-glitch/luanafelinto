@@ -388,15 +388,20 @@
    PRODUTOS: o EXOGROW num cartão próprio
    ===================================================================== */
 .produtos{padding:0 0 clamp(80px,9vw,130px)}
-.produto{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(28px,5vw,80px);background:var(--creme);border-radius:var(--raio);padding:12px;color:var(--cafe)}
-.produto-img{border-radius:9px;overflow:hidden;aspect-ratio:4/4.2}
-.produto-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform 1.4s var(--ease)}
-.produto:hover .produto-img img{transform:scale(1.04)}
-.produto-txt{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:20px clamp(10px,3vw,40px) 20px 0}
-.produto-txt .rotulo{color:rgba(59,42,34,.68)}
-.produto-txt .titulo{color:var(--cafe);font-size:clamp(30px,3vw,46px)}
-.produto-txt .apoio{color:rgba(59,42,34,.75);max-width:38ch}
-.produto-txt .btn{margin-top:8px}
+/* EXOGROW: o visual próprio do sérum, todo preto, foto em preto e branco */
+.produto{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;min-height:520px;padding:16px;border-radius:var(--raio);overflow:hidden;background:#0b0b0b;color:#fff;transition:transform .7s var(--ease)}
+.produto:hover{transform:translateY(-4px)}
+.produto-txt{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(26px,3vw,48px)}
+.produto-rot{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.produto-txt h2{margin-top:auto;font-family:var(--f-titulo);font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1.05;letter-spacing:.02em}
+.produto-txt p{margin-top:14px;font-size:15.5px;line-height:1.6;max-width:36ch;color:rgba(255,255,255,.72)}
+.produto-txt .produto-preco{margin-top:24px;font-size:clamp(34px,3vw,46px);font-weight:300;letter-spacing:-.02em;line-height:1;color:#fff}
+.produto-btn{display:inline-flex;align-items:center;gap:12px;margin-top:24px;height:50px;padding:0 26px;background:#fff;color:#0b0b0b;border-radius:2px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.produto:hover .sx-seta{transform:translateX(4px)}
+.produto-img{position:relative;border-radius:10px;overflow:hidden;min-height:0}
+.produto-foto{width:100%;height:0;min-height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:transform 1.4s var(--ease)}
+.produto:hover .produto-foto{transform:scale(1.04)}
+.produto-frasco{position:absolute;left:8%;bottom:7%;width:84%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
 
 /* =====================================================================
    11. CONTATO
@@ -492,8 +497,11 @@
   .sx h3{margin-top:12px}
   .sx-lisa{min-height:440px}
   .sx-lisa .sx-txt{padding:36px 18px}
-  .produto{grid-template-columns:1fr;gap:6px}
-  .produto-txt{padding:18px 10px 14px}
+  .produto{grid-template-columns:1fr;min-height:0}
+  .produto-img{order:-1;height:340px}
+  .produto-foto{height:100%;min-height:0}
+  .produto-txt{padding:18px 10px 12px}
+  .produto-txt h2{margin-top:12px}
   .contato-cartao{grid-template-columns:1fr}
   .dados{grid-template-columns:1fr}
   .rod-topo{grid-template-columns:1fr 1fr}
